@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>捏爆压力 - Stress Buster</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="cyber-bg"></canvas>
+        <canvas id="video-canvas"></canvas>
+        <div id="three-container"></div>
+        
+        <div id="ui-overlay">
+            <div id="score-panel">
+                <span class="icon">🏆</span>
+                <span id="score">0</span>
+            </div>
+            
+            <div id="game-status">
+                <button id="start-btn" class="game-btn">
+                    <span class="icon">▶</span>
+                    开始游戏
+                </button>
+                <button id="pause-btn" class="game-btn hidden">
+                    <span class="icon">⏸</span>
+                    暂停
+                </button>
+                <button id="resume-btn" class="game-btn hidden">
+                    <span class="icon">▶</span>
+                    继续
+                </button>
+            </div>
+            
+            <div id="game-over-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>游戏结束</h2>
+                    <p>最终得分: <span id="final-score">0</span></p>
+                    <button id="restart-btn" class="game-btn">
+                        <span class="icon">🔄</span>
+                        重新开始
+                    </button>
+                </div>
+            </div>
+            
+            <div id="permission-modal" class="modal">
+                <div class="modal-content">
+                    <h2>🎮 捏爆压力</h2>
+                    <p>欢迎来到"捏爆压力"游戏！</p>
+                    <p>请允许访问摄像头以开始游戏</p>
+                    <div id="loading-indicator" class="hidden">
+                        <div class="spinner"></div>
+                        <p>正在加载手部追踪...</p>
+                    </div>
+                    <button id="grant-permission" class="game-btn">
+                        <span class="icon">📹</span>
+                        允许摄像头访问
+                    </button>
+                </div>
+            </div>
+            
+            <div id="controls-hint" class="hidden">
+                <p>💡 提示：双手握拳靠近道具即可捏爆得分！</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.min.js"></script>
+    <script src="scripts/CyberBackground.js"></script>
+    <script src="scripts/Object3DManager.js"></script>
+    <script src="scripts/ParticleEffect.js"></script>
+    <script src="scripts/CollisionDetector.js"></script>
+    <script src="scripts/HandTracker.js"></script>
+    <script src="scripts/Game.js"></script>
+</body>
+</html>
